@@ -55,3 +55,42 @@ add_action('init', function () {
     $cronarchy->init();
 });
 ```
+
+# 4. Accessing the instance
+
+You will most likely want to store this instance, so that functions or class methods found elsewhere in your code will be able to access it.
+
+If you are using a [DI container][psr-11], this is very simple to achieve. Simply create a service that calls [`Cronarchy::setup()`] and returns the created instance.
+
+```php
+[
+    'example/cronarchy' => function(ContainerInterface $c) {
+        return Cronarchy::setup(/* ... */);
+    }
+]
+
+// ...
+
+add_action('init', function () {
+    $container->get('example/cronarchy')->init();
+});
+```
+
+If you prefer or require a function-oriented style of code, a [static variable in a function][static-var] may be used to create the instance only once and cache it.
+
+```php
+function example_cronarchy()
+{
+    static $instance = null;
+
+    if ($instance === null) {
+        $instance = Cronarchy::setup(/* ... */);
+    }
+
+    return $instance;
+}
+
+add_action('init', function () {
+    example_cronarchy()->init();
+});
+```
