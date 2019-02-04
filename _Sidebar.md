@@ -3,3 +3,5 @@
 [Installation](https://github.com/RebelCode/cronarchy/wiki/Installation)
 
 [API Docs](https://github.com/RebelCode/cronarchy/wiki/API-Documentation)
+
+[Compatibility & Troubleshooting](https://github.com/RebelCode/cronarchy/wiki/Compatibility-&-Troubleshooting)
