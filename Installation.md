@@ -1,4 +1,8 @@
-# 1. Download
+# Requirements
+* PHP >= 5.4.0
+* WordPress >= 4.7
+
+# 1. Require or download
 
 **Option A - Using [Composer]:** _(Recommended)_
 
