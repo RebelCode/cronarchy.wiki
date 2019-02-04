@@ -94,3 +94,10 @@ add_action('init', function () {
     example_cronarchy()->init();
 });
 ```
+
+[static-var]: https://stackoverflow.com/questions/6188994/static-keyword-inside-function
+[Composer]: https://getcomposer.org/
+[Releases]: https://github.com/RebelCode/cronarchy/releases
+[psr-11]: https://www.php-fig.org/psr/psr-11/
+[docs]: https://github.com/RebelCode/cronarchy/wiki
+[`Cronarchy::setup()`]: https://github.com/RebelCode/cronarchy/blob/develop/src/Cronarchy.php#L96
