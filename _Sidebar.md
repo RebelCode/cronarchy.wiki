@@ -1,6 +1,6 @@
 [Home](https://github.com/RebelCode/cronarchy/wiki)
 
-[Installation & Setup](https://github.com/RebelCode/cronarchy/wiki/Installation)
+[Installation & Setup](https://github.com/RebelCode/cronarchy/wiki/Installation-&-Setup)
 
 [API Documentation](https://github.com/RebelCode/cronarchy/wiki/API-Documentation)
 
