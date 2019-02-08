@@ -1,5 +1,3 @@
-# Compatibility
-
 Since Cronarchy exposes its own API and uses its own dedicated table for storage in the database, it does not interfere with (nor is it affected by) any other cron system on the same WordPress site, be it WP Cron, Cavalcade, or any other solution.
 
 Multiple plugins and themes may use Cronarchy at the same time on the same WordPress site. Any database tables that Cronarchy needs, as well as entries in the `wp_options` table, are explicitly prefixed with your Cronarchy instance's ID, allowing multiple instances to coexist without altering each other's data or cron jobs.
