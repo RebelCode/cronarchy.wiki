@@ -88,4 +88,4 @@ You're done. Cronarchy will take care of the rest for you, including auto-creati
 [wiki]: https://github.com/RebelCode/cronarchy/wiki
 [wiki-api]: https://github.com/RebelCode/cronarchy/wiki/API-Documentation
 [`Daemon`]: https://github.com/RebelCode/cronarchy/blob/develop/src/Daemon.php
-[`Cronarchy::setup()`]: https://github.com/RebelCode/cronarchy/blob/develop/src/Cronarchy.php#L96
+[`Cronarchy::setup()`]: https://github.com/RebelCode/cronarchy/blob/develop/src/Cronarchy.php#L159
