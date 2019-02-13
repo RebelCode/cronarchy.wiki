@@ -1,56 +1,87 @@
+The below example demonstrates how one can set up Cronarchy with reusable constants for centralizing the instance ID, daemon URL and config path, as well as using a static var inside a function to store and cache the Cronarchy instance.
+
+# File Structure
+
 ```
 plugins/
 ├── example/
 │   ├── includes/
-.   │   ├── cronarchy-config.php
-.   │   └── daemon.php
+.   │   ├── cron-daemon.php
+.   │   └── cron-config
 .   ├── vendor/
     │   ├── autoload.php
     │   ...
+    ├── boostrap.php
     └── example.php
 ```
 
-_example/example.php_
+# `example/bootstrap.php`
+
 ```php
+<?php
+
+// Load autoloader, with puns
+require __DIR__ . '/vendor/autoload.php';
+
+// Plugin constants
+define('EXAMPLE_FILE', __FILE__);
+define('EXAMPLE_DIR', __DIR__);
+define('EXAMPLE_URL', plugin_dir_url(EXAMPLE_FILE));
+
+// Constants for Cronarchy
+define('EXAMPLE_CRONARCHY_ID', 'example');
+define('EXAMPLE_DAEMON_URL', EXAMPLE_URL . 'includes/cron-daemon.php');
+define('EXAMPLE_DAEMON_CONFIG_PATH', EXAMPLE_DIR . 'includes/cron-config');
+```
+
+# `example/includes/cron-daemon.php`
+```php
+<?php
+
+use RebelCode\Cronarchy\Daemon;
+
+require_once __DIR__ . '/bootstrap.php';
+
+$daemon = new Daemon(EXAMPLE_CRONARCHY_ID, EXAMPLE_DAEMON_CONFIG_PATH);
+$daemon->run();
+```
+
+# `example/example.php`
+```php
+<?php
+
 use RebelCode\Cronarchy\Cronarchy;
 
-define('EXAMPLE_DIR', __DIR__);
-define('EXAMPLE_URL', plugin_dir_url(__FILE__)
+require_once __DIR__ . '/bootstrap.php';
 
-require __DIR__ . '/vendor/autoload.php';
-require __DIR__ . '/includes/cronarchy-config.php';
-
-function getExampleCronarchyInstance() {
+function exampleCronarchyInstance() {
     static $instance = null;
 
     if ($instance === null) {
-        $instance = Cronarchy::setup(EXAMPLE_CRONARCHY_ID, EXAMPLE_CRONARCHY_DAEMON_URL);
+        $instance = Cronarchy::setup(
+            EXAMPLE_CRONARCHY_ID,
+            EXAMPLE_DAEMON_URL,
+            EXAMPLE_DAEMON_CONFIG_PATH,
+            [
+                'run_interval'       => 15,
+                'max_job_run_time'   => 60,
+                'max_total_run_time' => 600,
+            ]
+        );
     }
 
     return $instance;
 }
 
 add_action('init', function () {
-    return getExampleCronarchyInstance()->init();
+    $manager = exampleCronarchyInstance()->getManager();
+
+    try {
+        $manager->getJob(null, 'my_cron_hook');
+    } catch (OutOfRangeException $exception) {
+        // Run 1 minute from now, every 15 minutes
+        $job = new Job(null, time() + 60 , 'my_cron_hook', [], 15 * 60);
+        $manager->scheduleJob($job);
+    }
 });
-
-// ...
-getExampleCronarchyInstance()->getManager()->scheduleJob(new Job(/*...*/));
-```
-
-_example/includes/cronarchy-config.php_
-```php
-define('EXAMPLE_CRONARCHY_ID', 'example');
-define('EXAMPLE_CRONARCHY_DAEMON_URL', EXAMPLE_URL . 'includes/cronarchy-daemon.php');
-```
-
-_example/includes/cronarchy-daemon.php_
-```php
-use RebelCode\Cronarchy\Daemon;
-
-require __DIR__ . '/../vendor/autoload.php';
-require __DIR__ . '/includes/cronarchy-config.php';
-
-$daemon = new Daemon('example', __DIR__);
-$daemon->run();
 ```
