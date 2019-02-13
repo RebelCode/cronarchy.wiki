@@ -84,4 +84,8 @@ add_action('init', function () {
         $manager->scheduleJob($job);
     }
 });
+
+add_action('my_cron_hook', function() {
+    echo 'Running my cron!';
+});
 ```
