@@ -18,6 +18,22 @@ $config = new Config($configPath, [
 ]);
 ```
 
+## Updating the Config
+
+The config is only written to file once by Cronarchy: when it is created for the first time or when not found. After the config file has been created, Cronarchy will not automatically detect config changes in your code.
+
+You may safely delete the config file as it will be automatically re-created. In fact, this can be quite useful during development.
+
+At runtime, if you wish to update the config (for instance if you want to sync this configuration with database options), you must first make changes to the config and then explicitly call `$cronarchyInstance->getConfig()->save()` in order to update the config:
+
+```php
+$config = $myCronarchyInstance->getConfig();
+$config['run_interval'] = 30;
+$config['logging_enabled'] = true;
+
+$config->save();
+```
+
 ## Config Options
 
 ## `run_interval`
@@ -80,3 +96,4 @@ If logging is enabled, all log output will be written to the file at this path. 
 ]
 ```
 
+[`Cronarchy::setup()`]: https://github.com/RebelCode/cronarchy/blob/develop/src/Cronarchy.php#L159
