@@ -4,8 +4,6 @@ Since the daemon is a PHP script that is pinged directly and is not loaded by Wo
 
 This is where the config comes in. Since the client _has_ access to WordPress, it has access to WordPress' API and can know its root directory (`ABSPATH`). All of the information needed by the daemon is dumped into the config file by the client so that the daemon can simply load this file and get to work.
 
-# Custom config
-
 When setting up the `Cronarchy` instance, you can override the default configuration by passing an array as the fourth argument to [`Cronarchy::setup()`], or as the second argument to the `Config` constructor if you are setting things up manually.
 
 ```php
@@ -19,6 +17,8 @@ $config = new Config($configPath, [
     // config here
 ]);
 ```
+
+## Config Options
 
 ## `run_interval`
 
