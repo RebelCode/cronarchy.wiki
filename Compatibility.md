@@ -8,7 +8,7 @@ If you're using Composer for installation and autoloading, you're doing other pl
 
 If the 3rd party is using Composer, _their_ copy of Cronarchy might be loaded instead of your own copy. This is only a problem when your required version of Cronarchy is not compatible with the 3rd party's bundled version. This is, unfortunately, a problem that cannot be solved unless WordPress manages plugin and theme dependencies itself using Composer.
 
-In the even of manual installation, the best you can do is to check if Cronarchy has already been loaded before proceeding to load it:
+In the case of manual installation, the best you can do is to check if Cronarchy has already been loaded before proceeding to load it:
 
 ```php
 if (!class_exists('RebelCode\Cronarchy')) {
